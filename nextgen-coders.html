@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Coders — Jifunze Kutengeneza Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0714;
+    --surface: #130d24;
+    --surface-2: #1a1330;
+    --border: #2a2048;
+    --purple: #8b5cf6;
+    --purple-dim: #5b3fb8;
+    --blue: #3b9bff;
+    --text: #ece8f7;
+    --muted: #948da9;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(139,92,246,0.16), transparent),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(59,155,255,0.12), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 24px; max-width:1080px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:17px;
+    letter-spacing:0.5px; display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--purple); box-shadow:0 0 12px var(--purple);}
+  .logo span{color:var(--blue);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{padding:40px 24px 70px; max-width:1080px; margin:0 auto;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11px; letter-spacing:2px;
+    color:var(--purple); border:1px solid var(--border);
+    padding:7px 14px; border-radius:999px; background:rgba(139,92,246,0.06);
+    margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--purple);}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(2.1rem, 5vw, 3.1rem);
+    font-weight:700; line-height:1.08; letter-spacing:-0.5px;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg, var(--purple), var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lede{color:var(--muted); font-size:16px; margin-top:20px; max-width:46ch;}
+  .cta-row{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:14.5px;
+    padding:13px 24px; border-radius:10px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(90deg, var(--purple), #6d4fd6);
+    color:#fff; box-shadow:0 8px 24px -8px rgba(139,92,246,0.6);
+  }
+  .btn-primary:hover{box-shadow:0 10px 28px -6px rgba(139,92,246,0.8);}
+  .btn-ghost{
+    border:1px solid var(--border); color:var(--text); background:rgba(255,255,255,0.02);
+  }
+  .btn-ghost:hover{border-color:var(--purple-dim); background:rgba(139,92,246,0.06);}
+
+  /* TERMINAL */
+  .terminal{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:var(--surface-2); border-bottom:1px solid var(--border);
+  }
+  .term-bar span{width:11px; height:11px; border-radius:50%;}
+  .term-bar span:nth-child(1){background:#ff5f56;}
+  .term-bar span:nth-child(2){background:#ffbd2e;}
+  .term-bar span:nth-child(3){background:#27c93f;}
+  .term-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .term-body{
+    padding:22px 20px; font-family:var(--mono); font-size:13px; color:#c9c3e0;
+    min-height:220px;
+  }
+  .term-body .c-key{color:#ff79c6;}
+  .term-body .c-tag{color:var(--blue);}
+  .term-body .c-str{color:#a3e635;}
+  .term-body .c-cmt{color:var(--muted);}
+  .cursor{display:inline-block; width:7px; height:15px; background:var(--purple); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  #typed-line{white-space:pre;}
+
+  /* STATS */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    margin:70px 0;
+  }
+  .stat{padding:26px 24px; border-left:1px solid var(--border);}
+  .stat:first-child{border-left:none;}
+  .stat b{font-family:'Space Grotesk'; font-size:1.7rem; display:block; background:linear-gradient(90deg,var(--purple),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat small{color:var(--muted); font-size:12px; letter-spacing:1px; font-family:var(--mono);}
+  @media (max-width:700px){.stats{grid-template-columns:1fr 1fr;} .stat{border-left:none; border-top:1px solid var(--border);} .stat:nth-child(1),.stat:nth-child(2){border-top:none;}}
+
+  /* TRACKS */
+  .section-head{margin-bottom:36px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-family:'Space Grotesk'; font-size:1.9rem; font-weight:600;}
+  .section-head p{color:var(--muted); margin-top:10px; max-width:52ch;}
+
+  .tracks{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:80px;}
+  @media (max-width:1000px){.tracks{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:720px){.tracks{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.tracks{grid-template-columns:1fr;}}
+  .track{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:24px; position:relative; overflow:hidden;
+  }
+  .track:hover{border-color:var(--purple-dim);}
+  .track .tag{
+    font-family:var(--mono); font-size:11px; color:var(--blue); letter-spacing:1px;
+  }
+  .track h3{font-family:'Space Grotesk'; font-size:1.15rem; margin:10px 0 8px; font-weight:600;}
+  .track p{color:var(--muted); font-size:13.5px;}
+
+  /* PROJECT NOTE */
+  .footer{
+    border-top:1px solid var(--border); padding:36px 24px 40px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .footer .who{font-size:13px; color:var(--muted);}
+  .footer .who b{color:var(--text);}
+  .footer .links{display:flex; gap:20px; font-size:13px; color:var(--muted);}
+  .footer .links a:hover{color:var(--purple);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="dot"></span>NEXTGEN <span>CODERS</span></div>
+  <div class="navlinks">
+    <a href="#tracks">Masomo</a>
+    <a href="#stats">Kuhusu</a>
+    <a href="#contact">Wasiliana</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow"><span class="dot"></span>PROJECT INAYOENDESHWA NA MWANAFUNZI WA ICT</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Jifunze Kutengeneza Website, <span class="grad">Kutoka Sifuri.</span></h1>
+      <p class="lede">NextGen Coders ni jukwaa la mtandaoni linalowafundisha vijana wa Tanzania kuandika HTML, CSS na JavaScript kwa vitendo — bila maneno magumu, bila kukariri.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tracks">Angalia Masomo →</a>
+        <a class="btn btn-ghost" href="https://wa.me/255749216775?text=Habari%2C%20nataka%20kujiunga%20na%20NextGen%20Coders" target="_blank" rel="noopener">💬 Jiunge WhatsApp</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><span></span><span></span><span></span><div class="term-title">index.html</div></div>
+      <div class="term-body">
+<span class="c-cmt">&lt;!-- karibu NextGen Coders --&gt;</span>
+<span class="c-tag">&lt;section</span> <span class="c-key">class</span>=<span class="c-str">"jifunze"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;h1&gt;</span>Karibu, Msanidi Programu<span class="c-tag">&lt;/h1&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>Somo la kwanza: HTML<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;button&gt;</span>Anza Sasa<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;/section&gt;</span>
+<span id="typed-line"></span><span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat"><b>6</b><small>LUGHA ZA MSINGI</small></div>
+    <div class="stat"><b>100%</b><small>MAFUNZO KWA VITENDO</small></div>
+    <div class="stat"><b>1</b><small>MWANZILISHI</small></div>
+    <div class="stat"><b>24/7</b><small>UPATIKANAJI MTANDAONI</small></div>
+  </div>
+
+  <div id="tracks">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>NJIA ZA KUJIFUNZA</div>
+      <h2>Anza na Misingi ya Wavuti</h2>
+      <p>Kila somo linakwenda hatua kwa hatua — unajenga ukurasa halisi wa website huku ukijifunza.</p>
+    </div>
+    <div class="tracks">
+      <div class="track">
+        <div class="tag">01 · MUUNDO</div>
+        <h3>HTML</h3>
+        <p>Jifunze kuweka vichwa vya habari, maandishi, picha na fomu kwenye ukurasa wa website.</p>
+      </div>
+      <div class="track">
+        <div class="tag">02 · MAPAMBO</div>
+        <h3>CSS</h3>
+        <p>Geuza ukurasa mtupu kuwa website yenye rangi, muundo mzuri, na inayofanya kazi kwenye simu.</p>
+      </div>
+      <div class="track">
+        <div class="tag">03 · MATENDO</div>
+        <h3>JavaScript</h3>
+        <p>Ongeza mwendo na majibu kwenye website — vitufe vinavyofanya kazi, fomu zinazothibitisha data.</p>
+      </div>
+      <div class="track">
+        <div class="tag">04 · APP</div>
+        <h3>App Development</h3>
+        <p>Tumia ujuzi wako wa msingi kuanza kutengeneza programu (apps) za simu na kompyuta.</p>
+      </div>
+      <div class="track">
+        <div class="tag">05 · ULINZI</div>
+        <h3>Cybersecurity</h3>
+        <p>Jifunze misingi ya kulinda mifumo na data dhidi ya mashambulizi ya mtandaoni.</p>
+      </div>
+      <div class="track">
+        <div class="tag">06 · MANTIKI</div>
+        <h3>Python</h3>
+        <p>Jifunze lugha rahisi ya programu inayotumika kwa uchambuzi wa data, automation, na zaidi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer wrap" id="contact">
+  <div class="who">Imejengwa na <b>Ashirafu Kassimu</b> · ICT Student, Dar es Salaam</div>
+  <div class="links">
+    <a href="https://wa.me/255749216775?text=Habari%2C%20nataka%20kujiunga%20na%20NextGen%20Coders" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:nextgencoder@gmail.com">Barua pepe</a>
+    <a href="tel:0749216775">Simu</a>
+  </div>
+</div>
+
+<script>
+  const line = "  <p>Bado unajifunza? Endelea kusonga.</p>";
+  const el = document.getElementById('typed-line');
+  let i = 0;
+  function type(){
+    if(i <= line.length){
+      el.textContent = line.slice(0, i);
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+  window.addEventListener('load', () => setTimeout(type, 900));
+</script>
+
+</body>
+</html>
